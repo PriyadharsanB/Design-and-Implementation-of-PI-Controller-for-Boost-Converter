@@ -25,8 +25,6 @@ The small-signal control-to-output transfer function Gvd(s) was derived via stat
 
 ## Open-Loop Operation
 
-![Circuit with PI Controller](<CC WITH PI CONTROL/PI_closedloop.png>)
-
 The converter was run with a fixed 50% duty cycle and no feedback of any kind, purely to characterize the plant's natural response.
 
 - **Steady-state voltage:** 26.16 V (target was 24 V)

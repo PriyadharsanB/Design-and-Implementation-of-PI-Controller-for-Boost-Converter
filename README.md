@@ -8,7 +8,7 @@ By Priyadharsan
 under the Guidance of Dr.Krishnaveni.S (Associate Professor), SSN-SNU Chennai
 A student internship project, May-June 2026 (SSN College of Engineering, Chennai)
 --
-![ckt with pi_controller](CC WITH PI CONTROL/PI_closedloop.png)
+[ckt with pi_controller](CC WITH PI CONTROL/PI_closedloop.png)
 
 ## Abstract
 

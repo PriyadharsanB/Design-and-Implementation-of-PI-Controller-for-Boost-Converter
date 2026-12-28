@@ -8,7 +8,7 @@ By Priyadharsan
 under the Guidance of Dr.Krishnaveni.S (Associate Professor), SSN-SNU Chennai
 A student internship project, May-June 2026 (SSN College of Engineering, Chennai)
 --
-[ckt with pi_controller](CC WITH PI CONTROL/PI_closedloop.png)
+![Circuit with PI Controller](<CC WITH PI CONTROL/PI_closedloop.png>)
 
 ## Abstract
 
@@ -25,6 +25,8 @@ The small-signal control-to-output transfer function Gvd(s) was derived via stat
 
 ## Open-Loop Operation
 
+![Circuit with PI Controller](<CC WITH PI CONTROL/PI_closedloop.png>)
+
 The converter was run with a fixed 50% duty cycle and no feedback of any kind, purely to characterize the plant's natural response.
 
 - **Steady-state voltage:** 26.16 V (target was 24 V)
@@ -36,6 +38,8 @@ The converter was run with a fixed 50% duty cycle and no feedback of any kind, p
 Without any corrective mechanism, the converter boosts voltage but has no way to correct for the mismatch between the fixed duty cycle and the actual required operating point — it settles wherever the open-loop dynamics take it, well above the 24 V target, with a large startup overshoot.
 
 ## Closed Loop Without PI (Error Amplifier Only)
+
+![Circuit without PI Controller](<CC WITHOUT PI CONTROL/closedloop_withoutPI.png>)
 
 A resistive divider (1:10 ratio) senses the output voltage and feeds it back to a unity-gain error amplifier, which compares it against the reference and drives the PWM generator directly — proportional correction only, no integral term.
 
@@ -49,6 +53,8 @@ Feedback substantially improves things — overshoot drops by nearly 10 V and th
 
 ## Closed Loop With PI Controller
 
+![Circuit with PI Controller](<CC WITH PI CONTROL/PI_closedloop.png>)
+
 A PI controller (built from op-amps as a proportional stage, an integral stage, and a summing amplifier that recombines them) is inserted between the error amplifier and the PWM generator.
 
 - **Steady-state voltage:** 24.00 V — **zero steady-state error**
@@ -56,6 +62,8 @@ A PI controller (built from op-amps as a proportional stage, an integral stage, 
 - **Rise time:** 0.598 ms, peak reached at 0.77 ms
 - **Settling time:** 19.40 ms
 - **Ripple:** ~0.504 V (close to the 0.48 V design target)
+
+![response of Circuit with PI Controller](<CC WITHOUT PI CONTROL/closedloop_withoutPI_response.png>)
 
 The proportional term keeps the response fast, while the integral term continuously accumulates and drives out any residual error — which is exactly why the steady-state voltage lands exactly on 24 V. The trade-off is settling time: the integral action keeps making small corrections even after the output looks converged, so the system takes longer to fully settle within tolerance than the error-amplifier-only case, even though it gets there more accurately and with a smaller overshoot.
 
